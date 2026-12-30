@@ -14,7 +14,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 export const projectsConfig: ProjectsConfig = withUserConfig("projects", {
 	enable: true,
 	title: "项目",
-	description: "写过的插件、小工具，以及还在折腾的想法",
+	description: "一些正在折腾的项目",
 	categories: [
 		{
 			key: "desktop",

@@ -1,8 +1,8 @@
 # 关于我
 
-你好，我是 **无名人ASW**，一名大一在读的学生。
+我是 **无名人ASW**，一名大学生。
 
-喜欢电脑编程，也喜欢音乐游戏；平时会写点自己用的小工具，偶尔在 B 站发点东西。
+喜欢 Coding，也喜欢 MUG；写点自己用的小工具，或在 B 站发点东西。
 
 ## 最近在折腾
 
@@ -14,7 +14,7 @@
 
 ## 关于这个站点
 
-这是 2023 年那个旧主页的焕新版。旧站基于 imsyy/home，现在换成了 [Shirone](https://github.com/LyraVoid/Shirone) 主题，部署在 GitHub Pages 上。
+这是基于 [Shirone](https://github.com/LyraVoid/Shirone) 主题的站点，部署在 GitHub Pages 上。
 
 - 技术栈：Astro 7 · Svelte 5 · Tailwind CSS 4 · Material 3 Expressive
 - 主题源码：[LyraVoid/Shirone](https://github.com/LyraVoid/Shirone)（MIT）

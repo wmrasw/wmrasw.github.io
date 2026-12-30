@@ -14,12 +14,12 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 export const skillsConfig: SkillsConfig = withUserConfig("skills", {
 	enable: true,
 	title: "技能",
-	description: "边做边学，边学边折腾",
+	description: "先学后做，然后躺平",
 	categories: [
 		{
-			key: "script",
-			label: "脚本与开发",
-			icon: "material-symbols:code-rounded",
+			key: "dev",
+			label: "开发方式",
+			icon: "material-symbols:auto-awesome-outline-rounded",
 		},
 		{
 			key: "desktop",
@@ -27,9 +27,9 @@ export const skillsConfig: SkillsConfig = withUserConfig("skills", {
 			icon: "material-symbols:terminal-rounded",
 		},
 		{
-			key: "tooling",
-			label: "工具与协作",
-			icon: "material-symbols:build-outline-rounded",
+			key: "study",
+			label: "专业学习",
+			icon: "material-symbols:palette-outline-rounded",
 		},
 	],
 	// disabledNames: [],

@@ -15,7 +15,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 export const timelineConfig: TimelineConfig = withUserConfig("timeline", {
 	enable: true,
 	title: "时间线",
-	description: "一些留下痕迹的节点",
+	description: "一些做过的事",
 	categories: [
 		{
 			key: "milestone",

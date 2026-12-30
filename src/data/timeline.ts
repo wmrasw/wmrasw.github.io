@@ -6,14 +6,14 @@ import type { TimelineItem } from "@/types/timelineConfig";
 
 export const timelineData: TimelineItem[] = [
 	{
-		title: "主页焕新：搬进 Shirone",
+		title: "主页大迁移",
 		date: "2026.12",
 		category: "milestone",
 		subtitle: "wmrasw.github.io",
 		description:
-			"把 2023 年的旧主页换成基于 Astro 的 Shirone，重新整理自己的小角落。",
+			"把 2023 年的旧主页换成了基于 Astro 的 Shirone。",
 		highlights: [
-			"告别初三时照着教程搭的 imsyy/home 旧主页",
+			"换掉了以前的 imsyy/home 旧主页",
 			"新站由 GitHub Actions 自动构建并部署到 GitHub Pages",
 		],
 		tags: ["Astro", "Shirone", "GitHub Pages"],
@@ -33,7 +33,7 @@ export const timelineData: TimelineItem[] = [
 		category: "project",
 		subtitle: "网易云音乐插件框架与兼容层",
 		description:
-			"围绕网易云音乐桌面端插件生态，写了 ExtraNCM、Open Orpheus 兼容层和插件市场索引。",
+			"因为 BetterNCM 的缺位，写了 ExtraNCM、Open Orpheus 兼容层和插件市场索引。",
 		highlights: [
 			"ExtraNCM：插件框架、注入器与管理器",
 			"ExtraNCM-OpenOrpheus：兼容 BetterNCM v1 与 ExtraNCM v2 插件",
@@ -84,12 +84,12 @@ export const timelineData: TimelineItem[] = [
 		title: "第一个个人主页上线",
 		date: "2023.05",
 		category: "milestone",
-		subtitle: "初三 · wmrasw.github.io",
+		subtitle: "旧 wmrasw.github.io",
 		description:
-			"照着教程用 imsyy/home 搭了第一个个人主页，从此开始折腾自己的小站。",
+			"照着教程用 imsyy/home 搭了第一个主页。",
 		highlights: [
-			"旧主页使用 imsyy/home 4.0.2，壁纸 + 时钟 + 网站列表",
-			"这是后来所有折腾的起点",
+			"旧主页使用 imsyy/home 4.0.2",
+			"也是我 GitHub 项目的起点",
 		],
 		tags: ["建站", "Vue", "旧站"],
 		icon: "material-symbols:flag-rounded",

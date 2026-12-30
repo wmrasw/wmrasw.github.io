@@ -11,7 +11,7 @@ export const projectsData: ProjectItem[] = [
 		summary:
 			"ExtraNCM —— 面向网易云音乐的插件框架、注入器与管理器，为桌面端插件提供一个可扩展的运行环境。",
 		category: "desktop",
-		phase: "building",
+		phase: "shipped",
 		technologies: ["JavaScript", "WebView2", "CDP", "Windows"],
 		icon: "material-symbols:extension-outline-rounded",
 		featured: true,
@@ -24,7 +24,7 @@ export const projectsData: ProjectItem[] = [
 		summary:
 			"ExtraNCM 的 Open Orpheus 兼容层，兼容 BetterNCM v1 与 ExtraNCM v2 插件。",
 		category: "desktop",
-		phase: "building",
+		phase: "shipped",
 		technologies: ["JavaScript", "Electron", "Open Orpheus", "BetterNCM"],
 		icon: "material-symbols:layers-outline-rounded",
 		featured: true,
@@ -36,7 +36,7 @@ export const projectsData: ProjectItem[] = [
 		title: "ExtraNCM-plugins",
 		summary: "ExtraNCM 官方插件集合与 Pages 插件市场索引。",
 		category: "desktop",
-		phase: "building",
+		phase: "shipped",
 		technologies: ["JavaScript", "Marketplace", "GitHub Pages"],
 		icon: "material-symbols:storefront-outline-rounded",
 		repository: "https://github.com/wmrasw/ExtraNCM-plugins",

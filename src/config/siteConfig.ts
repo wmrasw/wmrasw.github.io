@@ -12,8 +12,8 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 export const siteConfig: SiteConfig = withUserConfig("site", {
 	site: "https://wmrasw.github.io/",
 	base: "/",
-	title: "无名人ASW",
-	subtitle: "记录折腾、项目和一点日常",
+	title: "无名人Site",
+	subtitle: "记录一些杂七杂八的东西",
 	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
 	topAppBar: {
 		contentAlign: "center",
@@ -70,12 +70,10 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		homeText: {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
 			enable: true,
-			title: "无名人ASW",
+			title: "无名人Site",
 			subtitle: [
-				"欢迎来到我的小站",
-				"记录折腾、项目和一点日常",
-				"喜欢电脑编程和音乐游戏",
-				"慢慢搭建，慢慢更新",
+				"欢迎访问小站",
+				"这里记录了一些杂七杂八的东西",
 			],
 			typewriter: {
 				// 副标题逐字显示；关闭后直接显示完整副标题。

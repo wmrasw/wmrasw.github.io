@@ -9,7 +9,7 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 	avatar: "assets/images/avatar.webp",
 	name: "无名人ASW",
 	drawerIllustration: "",
-	bio: "大一在读 · 喜欢电脑编程和音乐游戏",
+	bio: "目前看来是大学生。",
 	links: [
 		{
 			name: "GitHub",

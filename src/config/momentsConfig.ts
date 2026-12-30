@@ -18,7 +18,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 export const momentsConfig: MomentsConfig = withUserConfig("moments", {
 	enable: true,
 	title: "动态",
-	description: "一些没长成文章的碎碎念",
+	description: "一些没大到成为文章的内容",
 	provider: "local",
 	memos: {
 		apiUrl: "",
