@@ -43,94 +43,12 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 	 * - `"custom"`: 启用自定义字体（加载下方 fontFamilies 中配置的字体）
 	 * - `"system"`: 纯系统字体模式（不打包任何自定义字体文件，完全依赖访客设备）
 	 */
-	mode: "custom",
+	mode: "system",
 
 	/**
 	 * 字体清单列表（按需配置 body、cjk、mono、mono-cjk 角色）
 	 */
-	fontFamilies: [
-		// ---------------------------------------------------------------------
-		// 1. 正文字体（现代几何圆润西文字体 Outfit，与 M3E 大圆角及悠哉圆体绝配）
-		// ---------------------------------------------------------------------
-		{
-			id: "outfit-body",
-			family: "Outfit",
-			role: "body",
-			source: "fontsource",
-			variants: [
-				{
-					file: "@fontsource/outfit/400.css",
-					weight: 400,
-					style: "normal",
-				},
-				{
-					file: "@fontsource/outfit/500.css",
-					weight: 500,
-					style: "normal",
-				},
-				{
-					file: "@fontsource/outfit/700.css",
-					weight: 700,
-					style: "normal",
-				},
-			],
-			fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-			display: "swap",
-			preload: false,
-		},
-
-		// ---------------------------------------------------------------------
-		// 2. 中文 / 日文 CJK 字体（悠哉圆体 Yozai Medium，全量简繁中日韩 100% 覆盖）
-		// ---------------------------------------------------------------------
-		{
-			id: "yozai-cjk",
-			family: "Yozai Medium",
-			role: "cjk",
-			source: "local",
-			variants: [
-				{
-					file: "src/assets/fonts/Yozai-Medium.ttf",
-					weight: 500,
-					style: "normal",
-				},
-			],
-			fallback: ["system-ui", "sans-serif"],
-			display: "swap",
-			preload: false,
-		},
-
-		// ---------------------------------------------------------------------
-		// 3. 代码等宽字体（渲染代码块与终端文本，对应 CSS 变量 --font-mono）
-		// ---------------------------------------------------------------------
-		{
-			id: "jetbrains-mono",
-			family: "JetBrains Mono",
-			role: "mono",
-			source: "fontsource",
-			variants: [
-				{
-					file: "@fontsource-variable/jetbrains-mono/index.css",
-					weight: "100 800",
-					style: "normal",
-				},
-				{
-					file: "@fontsource-variable/jetbrains-mono/wght-italic.css",
-					weight: "100 800",
-					style: "italic",
-				},
-			],
-			fallback: [
-				"ui-monospace",
-				"SFMono-Regular",
-				"Menlo",
-				"Monaco",
-				"Consolas",
-				"monospace",
-			],
-			display: "swap",
-			preload: false,
-		},
-	],
+	fontFamilies: [],
 
 	/**
 	 * 字体子集化配置（生产构建时自动从文章、i18n、配置及 Meting 歌曲中提取字符，生成极速精简版 .woff2）
@@ -138,20 +56,20 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 	 * - Build 生产构建：自动执行子集裁剪，将几十兆大字体压缩为几百 KB 的专属子集，秒开加载。
 	 */
 	subsetting: {
-		enable: true, // 启用自动化子集裁剪
-		includeContent: true, // 扫描 src/content/ 下所有文章
-		includeI18n: true, // 扫描站点当前语言词典及英文回退
-		includeConfig: true, // 扫描站点配置与导航
-		includeCommon: true, // 包含常用标点与基础字符
-		allowRemoteText: true, // 允许抓取 Meting 云端歌单曲目文本参与字形提取
+		enable: false, // 系统字体模式，不打包自定义字体
+		includeContent: false,
+		includeI18n: false,
+		includeConfig: true,
+		includeCommon: true,
+		allowRemoteText: false,
 	},
 
 	/**
 	 * 字体打包体积预算限制（子集化后通常仅 300KB ~ 1MB）
 	 */
 	budget: {
-		maxTotalBytes: 6 * 1024 * 1024, // 全站引用自定义字体总大小上限：6MB
-		maxFamilyBytes: 4 * 1024 * 1024, // 单个字体族文件大小上限：4MB
+		maxTotalBytes: 8 * 1024 * 1024, // 全站引用自定义字体总大小上限：8MB
+		maxFamilyBytes: 5 * 1024 * 1024, // 单个字体族文件大小上限：5MB
 	},
 });
 
