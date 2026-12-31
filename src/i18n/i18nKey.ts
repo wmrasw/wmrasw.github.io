@@ -416,6 +416,19 @@ enum I18nKey {
 	lightDarkMode = "lightDarkMode",
 	resetToDefault = "resetToDefault",
 	goToAboutPage = "goToAboutPage",
+
+	// Bilibili live profile card (home)
+	bilibiliPlatform = "bilibiliPlatform",
+	bilibiliLive = "bilibiliLive",
+	bilibiliSnapshot = "bilibiliSnapshot",
+	bilibiliFans = "bilibiliFans",
+	bilibiliFollowing = "bilibiliFollowing",
+	bilibiliLikes = "bilibiliLikes",
+	bilibiliLevel = "bilibiliLevel",
+	bilibiliGoToProfile = "bilibiliGoToProfile",
+	bilibiliAvatarAlt = "bilibiliAvatarAlt",
+	bilibiliLiveHint = "bilibiliLiveHint",
+	bilibiliSnapshotHint = "bilibiliSnapshotHint",
 }
 
 export default I18nKey;

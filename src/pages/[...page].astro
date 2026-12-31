@@ -3,6 +3,7 @@ import { getEntry, render } from "astro:content";
 import Card from "@components/atoms/display/Card.svelte";
 import Markdown from "@components/content/Markdown.astro";
 import Pagination from "@components/molecules/Pagination.astro";
+import BilibiliCard from "@components/organisms/BilibiliCard.astro";
 import PostPage from "@components/organisms/PostPage.astro";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getListedPosts } from "@utils/content-utils";
@@ -23,7 +24,7 @@ const { page } = Astro.props;
 
 const len = page.data.length;
 
-// 没有文章时，首页展示一份简短的欢迎卡片；之后发布文章会自动恢复文章列表。
+// 没有文章时，首页展示欢迎卡片和 B 站实时名片；之后发布文章会自动恢复文章列表。
 const homeIntro = await getEntry("spec", "home");
 if (!homeIntro) {
 	throw new Error("Home intro content not found");
@@ -38,11 +39,16 @@ const homeMarkdownStylesheetAssets = await getMarkdownStylesheetAssets(
 <MainGridLayout page="home">
     {homeMarkdownStylesheetAssets.map(({ pack, css }) => <style is:inline slot="head" data-swup-optional={pack} set:html={css}></style>)}
     {len === 0 ? (
-        <Card color="var(--card-bg)" radius="l" class="p-6 lg:p-8 relative w-full">
-            <Markdown class="mt-2">
-                <HomeContent />
-            </Markdown>
-        </Card>
+        <>
+            <Card color="var(--card-bg)" radius="l" class="p-6 lg:p-8 relative w-full">
+                <Markdown class="mt-2">
+                    <HomeContent />
+                </Markdown>
+            </Card>
+            <div class="mt-4">
+                <BilibiliCard />
+            </div>
+        </>
     ) : (
         <>
             <PostPage page={page}></PostPage>

@@ -55,6 +55,29 @@ const GITHUB_MOCK = {
 	license: { spdx_id: "MIT" },
 };
 
+const BILIBILI_INFO_MOCK = {
+	profile: {
+		uid: "384790552",
+		name: "无名人ASW",
+		signature: "要素过多音游人 以大学牲份复活！个人网站 wmrasw.github.io",
+		level: 6,
+		following: 1643,
+		followers: 819,
+		likes: 26892,
+	},
+};
+
+function bilibiliJson(body: unknown) {
+	return {
+		status: 200,
+		headers: {
+			"access-control-allow-origin": "*",
+			"content-type": "application/json",
+		},
+		body: JSON.stringify(body),
+	};
+}
+
 async function openSitePage(
 	page: import("@playwright/test").Page,
 	path: string,
@@ -73,6 +96,18 @@ async function openSitePage(
 			status: 200,
 			contentType: "application/json",
 			body: JSON.stringify(GITHUB_MOCK),
+		}),
+	);
+	// 首页 B 站名片：固定 mock，失败时仍会退回 SSR 快照，因此把两个公开资料
+	// 接口都拦截下来，避免外部网络影响扫描结果。
+	await page.route("https://bili-info-card.vercel.app/**", (route) =>
+		route.fulfill(bilibiliJson(BILIBILI_INFO_MOCK)),
+	);
+	await page.route("https://bili-proxy.vercel.app/**", (route) =>
+		route.fulfill({
+			status: 503,
+			headers: { "access-control-allow-origin": "*" },
+			body: "{}",
 		}),
 	);
 	await page.goto(path, { waitUntil: "domcontentloaded" });
@@ -98,6 +133,19 @@ async function openSitePage(
 	);
 	// Svelte 客户端挂载（归档页 client:only 需 onMount 构建分组）
 	await page.waitForTimeout(500);
+	// 等首页名片完成刷新，扫描稳定的实时状态。
+	await page.waitForFunction(
+		() => {
+			const card = document.querySelector(
+				"[data-bilibili-card]",
+			) as HTMLElement | null;
+			return (
+				!card || ["live", "fallback"].includes(card.dataset.bilibiliState ?? "")
+			);
+		},
+		undefined,
+		{ timeout: 10_000 },
+	);
 }
 
 for (const mode of modes) {

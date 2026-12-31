@@ -460,11 +460,13 @@ scrollFunction();
 </script>
 
 <script>
+import { bindBilibiliCardRuntime } from "../utils/bilibili-card";
 import { bindFancyboxRuntime } from "../utils/fancybox-runtime";
 import { applyStoredLayoutMode } from "../utils/layout-mode";
 import { packMasonry, setupMasonry } from "../utils/masonry";
 
 bindFancyboxRuntime();
+bindBilibiliCardRuntime();
 
 let disconnectPostList: (() => void) | undefined;
 const syncPostList = () => {

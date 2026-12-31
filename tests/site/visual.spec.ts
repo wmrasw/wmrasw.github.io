@@ -23,6 +23,18 @@ const GITHUB_MOCK = {
 	license: { spdx_id: "MIT" },
 };
 
+const BILIBILI_INFO_MOCK = {
+	profile: {
+		uid: "384790552",
+		name: "无名人ASW",
+		signature: "要素过多音游人 以大学牲份复活！个人网站 wmrasw.github.io",
+		level: 6,
+		following: 1643,
+		followers: 819,
+		likes: 26892,
+	},
+};
+
 const modes = [
 	{ name: "light", theme: "light" },
 	{ name: "dark", theme: "dark" },
@@ -60,6 +72,23 @@ async function captureAndCompare(
 			body: JSON.stringify(GITHUB_MOCK),
 		}),
 	);
+	await page.route("https://bili-info-card.vercel.app/**", (route) =>
+		route.fulfill({
+			status: 200,
+			headers: {
+				"access-control-allow-origin": "*",
+				"content-type": "application/json",
+			},
+			body: JSON.stringify(BILIBILI_INFO_MOCK),
+		}),
+	);
+	await page.route("https://bili-proxy.vercel.app/**", (route) =>
+		route.fulfill({
+			status: 503,
+			headers: { "access-control-allow-origin": "*" },
+			body: "{}",
+		}),
+	);
 	await page.goto(p.path, { waitUntil: "load" });
 	await page.waitForFunction(() => {
 		const root = document.documentElement;
@@ -76,6 +105,19 @@ async function captureAndCompare(
 				if ((el as HTMLElement).offsetParent === null) return true;
 				return getComputedStyle(el).opacity === "1";
 			});
+		},
+		undefined,
+		{ timeout: 15_000 },
+	);
+	// 首页 B 站名片按固定 mock 刷新到稳定状态后再截图。
+	await page.waitForFunction(
+		() => {
+			const card = document.querySelector(
+				"[data-bilibili-card]",
+			) as HTMLElement | null;
+			return (
+				!card || ["live", "fallback"].includes(card.dataset.bilibiliState ?? "")
+			);
 		},
 		undefined,
 		{ timeout: 15_000 },
