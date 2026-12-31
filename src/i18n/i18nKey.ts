@@ -419,16 +419,12 @@ enum I18nKey {
 
 	// Bilibili live profile card (home)
 	bilibiliPlatform = "bilibiliPlatform",
-	bilibiliLive = "bilibiliLive",
-	bilibiliSnapshot = "bilibiliSnapshot",
 	bilibiliFans = "bilibiliFans",
 	bilibiliFollowing = "bilibiliFollowing",
 	bilibiliLikes = "bilibiliLikes",
 	bilibiliLevel = "bilibiliLevel",
 	bilibiliGoToProfile = "bilibiliGoToProfile",
 	bilibiliAvatarAlt = "bilibiliAvatarAlt",
-	bilibiliLiveHint = "bilibiliLiveHint",
-	bilibiliSnapshotHint = "bilibiliSnapshotHint",
 }
 
 export default I18nKey;

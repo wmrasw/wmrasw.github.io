@@ -142,18 +142,6 @@ function select<T extends HTMLElement>(
 	return card.querySelector<T>(selector);
 }
 
-function setStatusText(card: HTMLElement, text: string): void {
-	const element = select(card, "[data-bili-status-text]");
-	if (element && text && element.textContent !== text) {
-		element.textContent = text;
-	}
-}
-
-function setStatusTitle(card: HTMLElement, title: string): void {
-	const status = select(card, "[data-bili-status]");
-	if (status && title) status.title = title;
-}
-
 function setText(card: HTMLElement, selector: string, value: string): void {
 	const element = select(card, selector);
 	if (element) element.textContent = value;
@@ -171,14 +159,10 @@ function bindAvatarFallback(card: HTMLElement): void {
 }
 
 function setLoadingState(card: HTMLElement): void {
-	setStatusText(card, card.dataset.bilibiliSnapshotLabel ?? "");
-	setStatusTitle(card, card.dataset.bilibiliSnapshotHint ?? "");
 	card.dataset.bilibiliState = "loading";
 }
 
 function showSnapshotFallback(card: HTMLElement): void {
-	setStatusText(card, card.dataset.bilibiliSnapshotLabel ?? "");
-	setStatusTitle(card, card.dataset.bilibiliSnapshotHint ?? "");
 	delete card.dataset.bilibiliFetchedAt;
 	card.dataset.bilibiliState = "fallback";
 }
@@ -237,8 +221,6 @@ function applyLiveProfile(
 		}
 	}
 
-	setStatusText(card, card.dataset.bilibiliLiveLabel ?? "");
-	setStatusTitle(card, card.dataset.bilibiliLiveHint ?? "");
 	card.dataset.bilibiliFetchedAt = String(Date.now());
 	card.dataset.bilibiliState = "live";
 }

@@ -105,7 +105,8 @@ test.describe("Bilibili live profile card", () => {
 		await page.goto("/");
 		const card = page.locator("[data-bilibili-card]");
 		await expect(card).toHaveAttribute("data-bilibili-state", "live");
-		await expect(card.locator("[data-bili-status-text]")).toHaveText("实时");
+		await expect(card.locator("[data-bili-status]")).toHaveCount(0);
+		await expect(card).toHaveCSS("border-top-width", "0px");
 		await expect(card.locator("[data-bili-name]")).toHaveText("无名人ASW·Live");
 		await expect(card.locator("[data-bili-level]")).toHaveText("LV5");
 		await expect(card.locator("[data-bili-sign]")).toHaveText("实时签名测试");
@@ -146,7 +147,6 @@ test.describe("Bilibili live profile card", () => {
 		await page.goto("/");
 		const card = page.locator("[data-bilibili-card]");
 		await expect(card).toHaveAttribute("data-bilibili-state", "live");
-		await expect(card.locator("[data-bili-status-text]")).toHaveText("实时");
 		await expect(card.locator("[data-bili-name]")).toHaveText(
 			"无名人ASW·Fallback",
 		);
@@ -159,9 +159,7 @@ test.describe("Bilibili live profile card", () => {
 		expect(proxyRequests).toBe(1);
 	});
 
-	test("keeps the snapshot and reports fallback when both endpoints fail", async ({
-		page,
-	}) => {
+	test("keeps the snapshot when both endpoints fail", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(String(error)));
 		page.on("console", (message) => {
@@ -180,13 +178,6 @@ test.describe("Bilibili live profile card", () => {
 		await page.goto("/");
 		const card = page.locator("[data-bilibili-card]");
 		await expect(card).toHaveAttribute("data-bilibili-state", "fallback");
-		await expect(card.locator("[data-bili-status-text]")).toHaveText(
-			"资料快照",
-		);
-		await expect(card.locator("[data-bili-status]")).toHaveAttribute(
-			"title",
-			"当前显示上次保存的资料快照",
-		);
 		await expect(card.locator("[data-bili-name]")).toHaveText("无名人ASW");
 		await expect(card.locator("[data-bili-fans]")).toHaveText("819");
 		await expect(card.locator("[data-bili-following]")).toHaveText("1643");
@@ -285,9 +276,6 @@ test.describe("Bilibili live profile card without JavaScript", () => {
 		await page.goto("/");
 		const card = page.locator("[data-bilibili-card]");
 		await expect(card).toHaveAttribute("data-bilibili-state", "idle");
-		await expect(card.locator("[data-bili-status-text]")).toHaveText(
-			"资料快照",
-		);
 		await expect(card.locator("[data-bili-name]")).toHaveText("无名人ASW");
 		await expect(card.locator("[data-bili-level]")).toHaveText("LV6");
 		await expect(card.locator("[data-bili-fans]")).toHaveText("819");
