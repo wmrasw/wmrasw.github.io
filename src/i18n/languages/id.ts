@@ -439,4 +439,10 @@ export const id: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "Kunjungi Bilibili",
 	[Key.bilibiliAvatarAlt]: "Avatar Bilibili milik {name}",
+	[Key.githubContributions]: "Kontribusi GitHub",
+	[Key.githubContributionsTotal]: "Kontribusi 90 hari",
+	[Key.githubContributionsActive]: "Hari aktif",
+	[Key.githubContributionsViewProfile]: "Lihat GitHub",
+	[Key.githubContributionsAria]: "Peta panas kontribusi GitHub selama 90 hari terakhir: {count} kontribusi pada {active} hari aktif, dengan puncak harian {max}",
+	[Key.githubContributionsCellTitle]: "{date} · {count} kontribusi",
 };

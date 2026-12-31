@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { mockGithubContributions } from "../fixtures/github-contributions";
 
 /**
  * 首页 B 站实时名片回归。
@@ -90,6 +91,7 @@ async function mockAvatarImages(page: Page): Promise<void> {
 test.describe("Bilibili live profile card", () => {
 	test.beforeEach(async ({ page }) => {
 		await mockAvatarImages(page);
+		await mockGithubContributions(page);
 	});
 
 	test("refreshes the snapshot with primary API data", async ({ page }) => {

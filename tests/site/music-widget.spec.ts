@@ -13,6 +13,7 @@ import { zh_CN } from "../../src/i18n/languages/zh_CN";
 import { zh_TW } from "../../src/i18n/languages/zh_TW";
 import { i18n } from "../../src/i18n/translation";
 import { MUSIC_COVER_EFFECTS } from "../../src/utils/music/cover-shapes";
+import { mockGithubContributions } from "../fixtures/github-contributions";
 import { mockMetingPlaylist } from "../fixtures/meting-playlist";
 import {
 	defaultTestOptions,
@@ -70,6 +71,7 @@ test.describe("music sidebar architecture", () => {
 	}) => {
 		test.skip(!resolveMusicOptions(musicConfig), "Music disabled");
 		await mockMetingPlaylist(page);
+		await mockGithubContributions(page);
 		const requests: string[] = [];
 		page.on("request", (request) => {
 			if (request.url().includes("MusicFull")) requests.push(request.url());

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { mockGithubContributions } from "../fixtures/github-contributions";
 import { mockMetingPlaylist } from "../fixtures/meting-playlist";
 
 /**
@@ -113,6 +114,8 @@ async function openSitePage(
 	);
 	// 侧栏音乐播放器会在进入视口时预取歌单；固定 mock，避免外部接口与封面影响扫描。
 	await mockMetingPlaylist(page);
+	// 首页右栏贡献图进入视口后会刷新；固定 mock，避免外部接口影响扫描。
+	await mockGithubContributions(page);
 	await page.goto(path, { waitUntil: "domcontentloaded" });
 	// 等待配色就绪（默认配色为静态 CSS；非默认配色由 HCT 写入 :root）
 	await page.waitForFunction(() => {

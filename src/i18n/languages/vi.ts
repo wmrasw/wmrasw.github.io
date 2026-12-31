@@ -436,4 +436,10 @@ export const vi: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "Xem trên Bilibili",
 	[Key.bilibiliAvatarAlt]: "Ảnh đại diện Bilibili của {name}",
+	[Key.githubContributions]: "Đóng góp trên GitHub",
+	[Key.githubContributionsTotal]: "Đóng góp 90 ngày",
+	[Key.githubContributionsActive]: "Ngày hoạt động",
+	[Key.githubContributionsViewProfile]: "Xem trên GitHub",
+	[Key.githubContributionsAria]: "Bản đồ nhiệt đóng góp GitHub 90 ngày qua: {count} đóng góp trong {active} ngày hoạt động, cao nhất một ngày {max}",
+	[Key.githubContributionsCellTitle]: "{date} · {count} đóng góp",
 };

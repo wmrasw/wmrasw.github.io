@@ -434,4 +434,10 @@ export const ja: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "Bilibili を見る",
 	[Key.bilibiliAvatarAlt]: "{name} の Bilibili アバター",
+	[Key.githubContributions]: "GitHub の貢献",
+	[Key.githubContributionsTotal]: "直近 90 日の貢献",
+	[Key.githubContributionsActive]: "活動日数",
+	[Key.githubContributionsViewProfile]: "GitHub を見る",
+	[Key.githubContributionsAria]: "直近 90 日の GitHub 貢献ヒートマップ：{active} 日間で合計 {count} 回、1 日の最多は {max} 回",
+	[Key.githubContributionsCellTitle]: "{date} · {count} 回の貢献",
 };

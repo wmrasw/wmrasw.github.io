@@ -425,6 +425,14 @@ enum I18nKey {
 	bilibiliLevel = "bilibiliLevel",
 	bilibiliGoToProfile = "bilibiliGoToProfile",
 	bilibiliAvatarAlt = "bilibiliAvatarAlt",
+
+	// GitHub contributions heatmap (home right sidebar)
+	githubContributions = "githubContributions",
+	githubContributionsTotal = "githubContributionsTotal",
+	githubContributionsActive = "githubContributionsActive",
+	githubContributionsViewProfile = "githubContributionsViewProfile",
+	githubContributionsAria = "githubContributionsAria",
+	githubContributionsCellTitle = "githubContributionsCellTitle",
 }
 
 export default I18nKey;

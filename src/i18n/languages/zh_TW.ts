@@ -422,4 +422,10 @@ export const zh_TW: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "去 B 站看看",
 	[Key.bilibiliAvatarAlt]: "{name} 的 B 站頭像",
+	[Key.githubContributions]: "GitHub 貢獻",
+	[Key.githubContributionsTotal]: "近 90 天貢獻",
+	[Key.githubContributionsActive]: "活躍天數",
+	[Key.githubContributionsViewProfile]: "查看 GitHub",
+	[Key.githubContributionsAria]: "近 90 天 GitHub 貢獻熱力圖：共 {count} 次貢獻，{active} 天活躍，單日最高 {max} 次",
+	[Key.githubContributionsCellTitle]: "{date} · {count} 次貢獻",
 };

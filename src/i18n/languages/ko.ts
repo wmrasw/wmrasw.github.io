@@ -432,4 +432,10 @@ export const ko: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "Bilibili에서 보기",
 	[Key.bilibiliAvatarAlt]: "{name}의 Bilibili 아바타",
+	[Key.githubContributions]: "GitHub 기여",
+	[Key.githubContributionsTotal]: "최근 90일 기여",
+	[Key.githubContributionsActive]: "활동 일수",
+	[Key.githubContributionsViewProfile]: "GitHub에서 보기",
+	[Key.githubContributionsAria]: "최근 90일 GitHub 기여 히트맵: {active}일 동안 총 {count}회, 하루 최대 {max}회",
+	[Key.githubContributionsCellTitle]: "{date} · 기여 {count}회",
 };

@@ -421,4 +421,10 @@ export const th: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "ดูบน Bilibili",
 	[Key.bilibiliAvatarAlt]: "อวาตาร์ Bilibili ของ {name}",
+	[Key.githubContributions]: "การมีส่วนร่วมบน GitHub",
+	[Key.githubContributionsTotal]: "การมีส่วนร่วม 90 วัน",
+	[Key.githubContributionsActive]: "วันที่เคลื่อนไหว",
+	[Key.githubContributionsViewProfile]: "ดูบน GitHub",
+	[Key.githubContributionsAria]: "แผนที่ความร้อนการมีส่วนร่วมบน GitHub ในช่วง 90 วันที่ผ่านมา: {count} ครั้งใน {active} วันที่เคลื่อนไหว สูงสุดต่อวัน {max}",
+	[Key.githubContributionsCellTitle]: "{date} · {count} การมีส่วนร่วม",
 };

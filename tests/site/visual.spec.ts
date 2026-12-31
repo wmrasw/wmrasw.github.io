@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { mockGithubContributions } from "../fixtures/github-contributions";
 import { mockMetingPlaylist } from "../fixtures/meting-playlist";
 
 /**
@@ -91,6 +92,7 @@ async function captureAndCompare(
 		}),
 	);
 	await mockMetingPlaylist(page);
+	await mockGithubContributions(page);
 	await page.goto(p.path, { waitUntil: "load" });
 	await page.waitForFunction(() => {
 		const root = document.documentElement;

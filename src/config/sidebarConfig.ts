@@ -15,6 +15,13 @@ export const sidebarConfig: SidebarConfig = withUserConfig("sidebar", {
 		{ type: "music", enable: true, slot: "top" },
 		{ type: "calendar", enable: true, slot: "top", column: "secondary" },
 		{
+			type: "githubContributions",
+			enable: true,
+			slot: "top",
+			column: "secondary",
+			pages: ["home"],
+		},
+		{
 			type: "toc",
 			enable: true,
 			slot: "sticky",

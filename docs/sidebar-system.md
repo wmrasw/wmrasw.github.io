@@ -204,6 +204,7 @@ export const sidebarConfig: SidebarConfig = {
 | `announcement` | `Announcement` | `announcementConfig` | 无（Banner round） | — |
 | `stats` | `SiteStats` | `getSiteStats` | `WidgetLayout` | — |
 | `calendar` | `Calendar` | `/widget-data/calendar.json`（`getCalendarData`，水合后拉取） | `WidgetLayout` | `startOfWeek?`（默认 `"mon"`） |
+| `githubContributions` | `GithubContributions` | `src/data/github-contributions.ts`（快照 + jogruber API 按需刷新） | `WidgetLayout` | 首页右栏（`column: "secondary", pages: ["home"]`） |
 | `music` | `MusicSidebar`（organisms） | `musicConfig` | `WidgetLayout` | —（内容与初始状态来自全局配置） |
 | `toc` | `SidebarTOC` | 当前文章 headings | `WidgetLayout` | —（通常限定 `pages: ["post"]`） |
 

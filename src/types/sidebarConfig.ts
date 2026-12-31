@@ -126,6 +126,16 @@ export interface CalendarWidget {
 	startOfWeek?: "mon" | "sun";
 }
 
+/** GitHub 近 90 天贡献热力图（数据来自构建期快照，进入视口时静默刷新） */
+export interface GithubContributionsWidget {
+	type: "githubContributions";
+	enable: boolean;
+	slot: SidebarWidgetSlot;
+	column?: SidebarColumn;
+	/** 限定显示的页面，省略或空数组表示所有页面 */
+	pages?: SidebarPage[];
+}
+
 /** 文章目录（仅文章详情页显示） */
 export interface TocWidget {
 	type: "toc";
@@ -153,6 +163,7 @@ export type SidebarWidget =
 	| AnnouncementWidget
 	| StatsWidget
 	| CalendarWidget
+	| GithubContributionsWidget
 	| TocWidget
 	| MusicWidget;
 

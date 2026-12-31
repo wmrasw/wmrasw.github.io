@@ -438,4 +438,10 @@ export const tr: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "Bilibili'de gör",
 	[Key.bilibiliAvatarAlt]: "{name} adlı kullanıcının Bilibili avatarı",
+	[Key.githubContributions]: "GitHub katkıları",
+	[Key.githubContributionsTotal]: "90 günlük katkı",
+	[Key.githubContributionsActive]: "Aktif gün",
+	[Key.githubContributionsViewProfile]: "GitHub'da gör",
+	[Key.githubContributionsAria]: "Son 90 günün GitHub katkı ısı haritası: {active} aktif günde {count} katkı, günlük en yüksek {max}",
+	[Key.githubContributionsCellTitle]: "{date} · {count} katkı",
 };

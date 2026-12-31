@@ -434,4 +434,10 @@ export const en: Translation = {
 	[Key.bilibiliLevel]: "LV{level}",
 	[Key.bilibiliGoToProfile]: "Visit Bilibili",
 	[Key.bilibiliAvatarAlt]: "{name}'s Bilibili avatar",
+	[Key.githubContributions]: "GitHub contributions",
+	[Key.githubContributionsTotal]: "90-day contributions",
+	[Key.githubContributionsActive]: "Active days",
+	[Key.githubContributionsViewProfile]: "View GitHub",
+	[Key.githubContributionsAria]: "GitHub contribution heatmap for the last 90 days: {count} contributions across {active} active days, with a daily high of {max}",
+	[Key.githubContributionsCellTitle]: "{date} · {count} contributions",
 };
