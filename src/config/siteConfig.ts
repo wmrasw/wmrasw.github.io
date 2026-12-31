@@ -57,15 +57,21 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		// desktop 用于 >= 1024px；mobile 仅用于 < 1024px 的首页，手机非首页不显示壁纸。
 		// 数组顺序就是轮播顺序；只需要静态 Banner 时，每组保留一张图片即可。
 		src: {
-			desktop: ["assets/images/banner/desktop/1.webp"],
-			mobile: ["assets/images/banner/mobile/1.webp"],
+			// 必应随机壁纸（第三方接口 bing.biturl.top，HTTPS 302 到 Bing 官方图床）。
+			// 想换回本地星空图时，改回 "assets/images/banner/desktop/1.webp" / "assets/images/banner/mobile/1.webp" 即可。
+			desktop: [
+				"https://bing.biturl.top/?resolution=1920&format=image&index=random&mkt=zh-CN",
+			],
+			mobile: [
+				"https://bing.biturl.top/?resolution=1920&format=image&index=random&mkt=zh-CN",
+			],
 		},
 		// 图片裁切焦点："top"、"center" 或 "bottom"。
 		position: "center",
 		dim: {
 			// 在图片上覆盖黑色遮罩以提高标题和顶部栏的对比度；opacity 范围为 0-1。
 			enable: true,
-			opacity: 0.3,
+			opacity: 0.36,
 		},
 		homeText: {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
