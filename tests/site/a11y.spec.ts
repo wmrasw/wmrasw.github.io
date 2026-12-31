@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { mockMetingPlaylist } from "../fixtures/meting-playlist";
 
 /**
  * 真实站点页面 A11y 锁定（axe-core / WCAG 2.1 AA）
@@ -110,6 +111,8 @@ async function openSitePage(
 			body: "{}",
 		}),
 	);
+	// 侧栏音乐播放器会在进入视口时预取歌单；固定 mock，避免外部接口与封面影响扫描。
+	await mockMetingPlaylist(page);
 	await page.goto(path, { waitUntil: "domcontentloaded" });
 	// 等待配色就绪（默认配色为静态 CSS；非默认配色由 HCT 写入 :root）
 	await page.waitForFunction(() => {

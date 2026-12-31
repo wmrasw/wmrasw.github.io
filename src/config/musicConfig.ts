@@ -82,15 +82,17 @@ import {
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const musicConfig: MusicConfig = withUserConfig("music", {
-	enable: false,
-	provider: "mixed",
+	// 本站当前配置：网易云公开歌单 6671909683，左栏精简版播放器。
+	// 不自动播放、封面静态圆形、先关闭歌词与完整播放器；后续想要大播放器把 fullPlayer 改回 true 即可。
+	enable: true,
+	provider: "meting",
 	// 默认关闭。开启后仅解析 public 内已登记的音频；只填 source 即可，手填字段优先。
 	parseMetadata: false,
 	// 省略时关闭。有来源才显示入口；同名 .lrc 可独立使用，内嵌歌词还需开启 parseMetadata。
-	showLyrics: true,
+	showLyrics: false,
 	// 完整播放器：默认开启，省略时同样开启。桌面端展开双栏面板，窄屏设备全屏显示。
 	// 设为 false 时不生成展开入口、完整播放器脚本、样式和高清封面候选，侧栏控制、歌单和 showLyrics 独立生效。
-	fullPlayer: true,
+	fullPlayer: false,
 	// 按曲目 ID 覆盖歌词或翻译，在线曲目用歌曲 ID，示例：
 	// lyricsById: { "meting-netease-12345": { lyrics: "/music/demo.lrc", translation: "/music/demo.zh.lrc" } },
 	// tracks: [
@@ -111,18 +113,18 @@ export const musicConfig: MusicConfig = withUserConfig("music", {
 		// 网易云 netease、QQ 音乐 tencent、酷狗 kugou；id 填对应平台的资源 ID 字符串。
 		server: "netease",
 		type: "playlist",
-		id: "14164869977",
+		id: "6671909683",
 		// 自定义接口可填 api: "https://example.org/music?server=:server&type=:type&id=:id&r=:r"。
 		// 进入视口时预取歌单元数据（不预取音频和歌词正文）：
 		// "metadata"（取）| "none"（默认，播放或展开歌单时请求；纯在线模式在请求前显示「尚未请求」）
-		preload: "none",
+		preload: "metadata",
 	},
 	// 初始封面特效（点击封面可循环切换，刷新后回到此处配置；减弱动态效果时不旋转、过渡直接到位）：
 	// "rotating-cookie"（默认，十二瓣曲奇轮廓 30s/圈旋转，暂停收回正圆，图片固定）
 	// "swaying-square"（圆角方形轮廓 ±10° 轻摆、8s 往返，暂停收回正圆，图片固定）
 	// "circle"（静态正圆） | "rounded-square"（静态 30% 比例圆角方形） | "slanted"（静态圆润斜切轮廓）
 	// "disc"（唱片：图片本体 20s/圈自转，播放时展开 3% 半径轴心孔与细暗环，暂停闭合暗纹并停在当前角度）
-	coverEffect: "rotating-cookie",
+	coverEffect: "circle",
 	// 初始音量 0–1，浏览器已保存的音量优先。
 	defaultVolume: 0.7,
 	// 初始模式：sequence 顺序、repeat-one 单曲循环、shuffle 随机。

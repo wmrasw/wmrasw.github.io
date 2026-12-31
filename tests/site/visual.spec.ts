@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { mockMetingPlaylist } from "../fixtures/meting-playlist";
 
 /**
  * 真实站点页面视觉回归（黄金截图）。
@@ -89,6 +90,7 @@ async function captureAndCompare(
 			body: "{}",
 		}),
 	);
+	await mockMetingPlaylist(page);
 	await page.goto(p.path, { waitUntil: "load" });
 	await page.waitForFunction(() => {
 		const root = document.documentElement;

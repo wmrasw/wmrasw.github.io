@@ -1,4 +1,4 @@
 import type { MusicTrackInput } from "@/types/musicConfig";
 
-/** 暂时关闭音乐播放器，等选好有授权的本地曲目或歌单再填。 */
+/** 当前播放器使用网易云歌单（meting）；本数组留给之后有授权的本地曲目。 */
 export const musicTracks: readonly MusicTrackInput[] = [];
