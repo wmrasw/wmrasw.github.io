@@ -3,7 +3,7 @@ import type { GithubContributionDay } from "@/data/github-contributions";
 /**
  * GitHub 近 90 天贡献热力图的数据处理与按需刷新。
  *
- * 初始 HTML 由构建期快照直出；首页右栏的卡片首次进入视口时再请求公开贡献接口。
+ * 初始 HTML 由构建期快照直出；右栏的卡片首次进入视口时再请求公开贡献接口。
  * 接口失败时保留快照，不显示错误态；远端字段全部校验后通过 textContent 写入。
  */
 export const GITHUB_CONTRIBUTIONS_WINDOW = 90;

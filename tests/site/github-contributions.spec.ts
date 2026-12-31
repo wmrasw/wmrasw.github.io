@@ -87,7 +87,7 @@ test.describe("GitHub contributions widget", () => {
 		expect(requests).toBe(1);
 	});
 
-	test("stays hidden and idle on other pages, then refreshes after Swup navigation home", async ({
+	test("is available on inner pages and stays live across Swup navigation", async ({
 		page,
 	}) => {
 		await mockHomepageDependencies(page);
@@ -100,24 +100,30 @@ test.describe("GitHub contributions widget", () => {
 		});
 
 		await page.goto("/projects/");
-		await expect(page.locator(WIDGET)).toBeHidden();
-		await page.waitForTimeout(600);
-		expect(requests).toBe(0);
+		const widget = page.locator(WIDGET);
+		const card = page.locator(CARD);
+		await expect(widget).toBeVisible();
+		await expect(page.locator("#sidebar-secondary")).toContainText(
+			"GitHub 贡献",
+		);
+		await widget.scrollIntoViewIfNeeded();
+		await expect(card).toHaveAttribute("data-github-state", "live");
+		await expect(card.locator("[data-github-total]")).toHaveText("52");
+		await expect(card.locator("[data-github-active]")).toHaveText("10");
+		expect(requests).toBe(1);
 
 		await page.locator('a[data-nav-key="home"]').first().click();
 		await expect(page.locator("#swup-container")).toHaveAttribute(
 			"data-current-page",
 			"home",
 		);
-		const widget = page.locator(WIDGET);
 		await expect(widget).toBeVisible();
-		await widget.scrollIntoViewIfNeeded();
-		await expect(page.locator(CARD)).toHaveAttribute(
-			"data-github-state",
-			"live",
+		await expect(page.locator("#sidebar-secondary")).toContainText(
+			"GitHub 贡献",
 		);
-		await expect(page.locator("[data-github-total]")).toHaveText("52");
-		await expect(page.locator("[data-github-active]")).toHaveText("10");
+		await expect(card).toHaveAttribute("data-github-state", "live");
+		await expect(card.locator("[data-github-total]")).toHaveText("52");
+		await expect(card.locator("[data-github-active]")).toHaveText("10");
 		expect(requests).toBe(1);
 	});
 

@@ -21,7 +21,7 @@ SideBar 通过 `src/config/sidebarConfig.ts` 中的 `components` 数组动态编
 | `announcement` | `Announcement` | top | 独立公告卡片（由 `announcementConfig.ts` 驱动） |
 | `stats` | `SiteStats` | top | 站点统计规格表 |
 | `calendar` | `Calendar` | sticky | 月度文章历（SSR 直出 + 水合岛） |
-| `githubContributions` | `GithubContributions` | top | GitHub 近 90 天贡献热力图（首页右栏；快照 + 进入视口静默刷新） |
+| `githubContributions` | `GithubContributions` | top | GitHub 近 90 天贡献热力图（右栏；快照 + 进入视口静默刷新） |
 | `music` | `MusicSidebar` | top | 持久音乐播放器（全局配置 + widget 双开关，默认关闭） |
 | `toc` | `SidebarTOC` | sticky | 当前文章目录（通常只在文章页显示） |
 
@@ -151,8 +151,8 @@ interface SidebarWidgetBase {
 
 - **数据源**：`src/data/github-contributions.ts` 的 90 天快照；卡片首次进入视口时请求公开的 `github-contributions-api.jogruber.de`，成功则更新数字与热力格，失败保留快照（无错误态）；每会话内存缓存 10 分钟。
 - **渲染**：`WidgetLayout` 外壳 + 两格统计 + 周一开头的 7 行热力格（等级映射到 `--primary` 与 `--card-bg` 的蓝灰阶梯）；格子在客户端重建，样式使用 `:global`；热力图以 `role="img"` + 摘要 `aria-label` 暴露，每格 `title` 提供日期与次数。
-- **页面范围**：`pages: ["home"]`，位于右副栏（`column: "secondary"`）；副栏在 <1280px 隐藏，此时组件不进入视口也不会发请求；SSR 仍输出完整快照，无 JS 可用。
-- **配置示例**：`{ type: "githubContributions", enable: true, slot: "top", column: "secondary", pages: ["home"] }`。
+- **页面范围**：全部页面通用，位于右副栏（`column: "secondary"`）；副栏在 <1280px 隐藏，此时组件不进入视口也不会发请求；SSR 仍输出完整快照，无 JS 可用。
+- **配置示例**：`{ type: "githubContributions", enable: true, slot: "top", column: "secondary" }`。
 
 ---
 

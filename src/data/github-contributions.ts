@@ -1,6 +1,6 @@
 /**
  * GitHub 近 90 天贡献快照（纯内容；数据源：公开的 github-contributions-api.jogruber.de）。
- * 首页右栏首次进入视口时由 src/utils/github-contributions.ts 尝试刷新；接口失败则保留此快照。
+ * 右栏首次进入视口时由 src/utils/github-contributions.ts 尝试刷新；接口失败则保留此快照。
  */
 export interface GithubContributionDay {
 	date: string;

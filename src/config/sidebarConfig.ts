@@ -19,7 +19,6 @@ export const sidebarConfig: SidebarConfig = withUserConfig("sidebar", {
 			enable: true,
 			slot: "top",
 			column: "secondary",
-			pages: ["home"],
 		},
 		{
 			type: "toc",
